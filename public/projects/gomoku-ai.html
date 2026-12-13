@@ -65,12 +65,25 @@
 
   <ol class="steps reveal">
     <li><span><strong>Shortcuts first.</strong> Pattern matching across rows, columns and both diagonals finds a winning move, or a line that needs blocking.</span></li>
-    <li><span><strong>Search second.</strong> The tree balances trying new moves against revisiting promising ones, and favours the centre of the board.</span></li>
+    <li><span><strong>Search second.</strong> The tree only considers empty cells next to existing stones, balances new moves against promising ones, and favours the centre of the board.</span></li>
   </ol>
 
-  <h2 class="section-title reveal">what i would fix next</h2>
+  <h2 class="section-title reveal">what i fixed</h2>
 
-  <p class="body reveal">The simulation step plays a random game but scores it by whose turn it was, not by who won. Scoring the finished board instead would let the search learn from its simulations.</p>
+  <p class="body reveal">Each simulation was scored by whose turn it was, not by who won. I fixed that, then narrowed the search to cells near existing stones, so its 250 rounds go to fewer moves. I played 100 games against the provided minimax opponent with each version.</p>
+
+  <div class="table-wrap reveal">
+    <table class="spec">
+      <thead><tr><th scope="col">Version</th><th scope="col">Wins</th><th scope="col">Draws</th><th scope="col">Losses</th></tr></thead>
+      <tbody>
+        <tr><td>Original</td><td>42</td><td>29</td><td>29</td></tr>
+        <tr><td>Scoring fixed</td><td>41</td><td>25</td><td>34</td></tr>
+        <tr><td>Plus nearby cells</td><td>44</td><td>33</td><td>23</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="body reveal">The scoring fix alone made no measurable difference. The final version lost fewer games, but 100 is too few to rule out chance.</p>
 
   <h2 class="section-title reveal">run it</h2>
 
