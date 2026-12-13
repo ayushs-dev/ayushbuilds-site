@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Gomoku AI | Ayush Builds</title>
+<meta name="description" content="A Gomoku player built in Python: pattern checks for wins and blocks, then Monte Carlo tree search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="progress" id="progress"></div>
+
+<main class="container page">
+  <a class="crumb" href="/projects"><span class="prompt">~</span><span>/projects/gomoku-ai</span></a>
+
+  <h1 class="page-title">Gomoku <span class="highlight">AI</span></h1>
+
+  <p class="lead">
+    A computer player for Gomoku, where two sides race to line up five stones on a 15×15 board. It checks for urgent moves first, then searches ahead with Monte Carlo tree search. Built as coursework: the game engine and the minimax opponent were provided, and the player is my part.
+  </p>
+
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">NumPy</span>
+    <span class="tag">Monte Carlo tree search</span>
+  </div>
+
+  <div class="links">
+    <a href="https://github.com/ayushs-dev/Gomoku-AI" class="link-btn primary" target="_blank" rel="noopener">View on GitHub</a>
+    <a href="/projects" class="link-btn secondary">← All projects</a>
+  </div>
+
+  <h2 class="section-title reveal">how it picks a move</h2>
+
+  <figure class="arch reveal" aria-label="How the Gomoku AI picks a move">
+    <div class="lane">
+      <div class="node">Board<small>15×15 · five wins</small></div>
+      <div class="edge">can I win now?</div>
+      <div class="node">Win patterns<small>if so, play it</small></div>
+      <div class="edge">if not</div>
+      <div class="node">Block patterns<small>stop the opponent</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">Select<small>UCT · centre bias</small></div>
+      <div class="edge">untried move</div>
+      <div class="node">Expand<small>add a node</small></div>
+      <div class="edge">play it out</div>
+      <div class="node">Simulate<small>random game</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">Simulate<small>random game</small></div>
+      <div class="edge">reward</div>
+      <div class="node">Backpropagate<small>update visits</small></div>
+      <div class="edge">after 250 rounds</div>
+      <div class="node">Move<small>most visited</small></div>
+    </div>
+    <figcaption>If neither pattern check finds a move, the search runs 250 rounds and plays the most visited option.</figcaption>
+  </figure>
+
+  <ol class="steps reveal">
+    <li><span><strong>Shortcuts first.</strong> Pattern matching across rows, columns and both diagonals finds a winning move, or a line that needs blocking.</span></li>
+    <li><span><strong>Search second.</strong> The tree balances trying new moves against revisiting promising ones, and favours the centre of the board.</span></li>
+  </ol>
+
+  <h2 class="section-title reveal">what i would fix next</h2>
+
+  <p class="body reveal">The simulation step plays a random game but scores it by whose turn it was, not by who won. Scoring the finished board instead would let the search learn from its simulations.</p>
+
+  <h2 class="section-title reveal">run it</h2>
+
+  <pre class="code reveal">git clone https://github.com/ayushs-dev/Gomoku-AI.git
+cd Gomoku-AI/code
+pip install numpy scipy
+
+<span class="c"># minimax (x) against my player (o)</span>
+python compete.py</pre>
+
+  <div class="back-row">
+    <a href="/projects" class="link-btn secondary">← All projects</a>
+  </div>
+</main>
+
+<div class="status">
+  <div class="status-item"><span>© 2026 ayushbuilds.dev</span></div>
+</div>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
