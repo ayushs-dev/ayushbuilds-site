@@ -899,3 +899,18 @@ a.project:focus-visible, .crumb:focus-visible, .link-btn:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .edge::after { display: none; }
 }
+
+/* Motto above the name */
+.tagline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  animation: fadeUp 1s ease-out 0.25s both;
+}
+
+@media (max-width: 600px) {
+  .tagline { font-size: 0.7rem; letter-spacing: 0.08em; }
+}
