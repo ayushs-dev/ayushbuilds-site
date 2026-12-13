@@ -45,6 +45,20 @@
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
 
+  <h2 class="section-title">play it</h2>
+
+  <p class="body">This runs the Python from the repo inside your browser. Starting a game downloads the Python runtime.</p>
+
+  <div class="game-bar">
+    <select id="game-version" aria-label="Which player to face">
+      <option value="improved">improved version</option>
+      <option value="original">original version</option>
+    </select>
+    <button type="button" class="link-btn primary" id="game-start">Start game</button>
+  </div>
+  <p class="body" id="game-note" role="status"></p>
+  <div class="board" id="board" role="group" aria-label="Gomoku board, 15 by 15"></div>
+
   <h2 class="section-title reveal">how it picks a move</h2>
 
   <figure class="arch reveal" aria-label="How the Gomoku AI picks a move">
@@ -116,5 +130,6 @@ python compete_improved.py</pre>
 </div>
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/gomoku.js" defer></script>
 </body>
 </html>

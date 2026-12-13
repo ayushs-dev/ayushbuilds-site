@@ -915,3 +915,102 @@ a.project:focus-visible, .crumb:focus-visible, .link-btn:focus-visible {
 @media (max-width: 600px) {
   .tagline { font-size: 0.7rem; letter-spacing: 0.08em; }
 }
+
+/* ---------- Command palette ---------- */
+.palette-open {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 9;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.palette-open:hover { color: var(--text); border-color: var(--accent-dim); }
+.palette {
+  width: min(420px, 92vw);
+  margin: 14vh auto auto;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+}
+.palette::backdrop { background: rgba(5, 6, 7, 0.7); }
+.palette input {
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+.palette ul { list-style: none; padding: 6px; max-height: 50vh; overflow-y: auto; }
+.palette a, .palette .none { display: block; padding: 8px 10px; border-radius: 3px; font-size: 0.82rem; color: var(--text-muted); text-decoration: none; }
+.palette a.on, .palette a:hover { background: var(--accent-glow); color: var(--accent); }
+
+/* ---------- Live repo lookup ---------- */
+.lookup { display: flex; gap: 8px; margin-bottom: 0.75rem; }
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+.lookup button, .game-bar button { border: 0; cursor: pointer; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0.75rem 0; }
+.stats div { padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
+.stats dt { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--text-muted); text-transform: uppercase; }
+.stats dd { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.langs { display: flex; height: 8px; margin: 0.75rem 0 0.4rem; border-radius: 3px; overflow: hidden; }
+
+/* ---------- Playable Gomoku ---------- */
+.game-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 0.75rem; }
+.game-bar select {
+  padding: 9px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  width: min(100%, 480px);
+  border: 1px solid var(--border);
+  background: #0d1012;
+  margin-bottom: 1rem;
+}
+.board button {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.board button:disabled { cursor: default; }
+.board button:not(:disabled):hover { background: var(--accent-glow); }
+.board button.you::after, .board button.ai::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; }
+.board button.you::after { background: var(--text); }
+.board button.ai::after { background: var(--accent); }
+.board button.last { border-color: var(--accent); }
+
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
