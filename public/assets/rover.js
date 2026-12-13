@@ -8,7 +8,8 @@ import {
 } from './vendor/three-lite.min.js';
 
 /* A simulated navigation view of the AAQR rover: it plans a path around obstacles,
-   maps the room with a lidar sweep and pauses 5 seconds at each project waypoint. */
+   maps the room with a lidar sweep and pauses 5 seconds at each project waypoint.
+   Visitors can drop obstacles to make it replan, or send it to any open spot. */
 
 var stage = document.getElementById('stage');
 var canvas = document.getElementById('rover-canvas');
@@ -78,6 +79,7 @@ function plan(from, to) {
       }
     }
   }
+  if (goal !== start && came[goal] === undefined) return null;
   var cells = [to.clone()];
   for (var i = came[goal]; i !== undefined && i !== start; i = came[i]) cells.unshift(point(i));
   // Skip intermediate cells that can be reached in a straight line
@@ -161,10 +163,10 @@ function init() {
 
     // Invisible, generous click target
     var hit = new Mesh(
-      new CylinderGeometry(1.3, 1.3, 2.8, 12),
+      new CylinderGeometry(0.8, 0.8, 0.6, 12),
       new MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
     );
-    hit.position.y = 1.3;
+    hit.position.y = 0.3;
     hit.userData.index = i;
     hitMeshes.push(hit);
 
@@ -274,7 +276,7 @@ function init() {
 
   /* ---------- rover state machine ---------- */
   var st = {
-    pos: new Vector3(0.4, 0, 0.8), heading: 0, target: 0, state: 'drive', timer: 0
+    pos: new Vector3(0.4, 0, 0.8), heading: 0, target: 0, custom: null, state: 'drive', timer: 0
   };
   var hovered = -1;
   var pointer = new Vector2(0, 0);
@@ -286,15 +288,114 @@ function init() {
   }
 
   function sendRover(i) {
-    if (st.target === i && (st.state === 'drive' || st.state === 'sample')) return;
+    if (st.target === i && !st.custom && st.timer < SAMPLE_S && (st.state === 'drive' || st.state === 'sample')) return;
     st.target = i;
+    st.custom = null;
+    goalMark.visible = false;
     st.state = 'drive';
-    path = plan(st.pos, NODES[i].pos);
+    path = plan(st.pos, NODES[i].pos) || [];
+  }
+
+  function goalPos() { return st.custom || NODES[st.target].pos; }
+
+  /* ---------- visitor controls ---------- */
+  var OB = 0.7, OB_MAX = 8;
+  var added = [];
+  var obMat = new MeshStandardMaterial({ color: AMBER, metalness: 0.1, roughness: 0.8, transparent: true, opacity: 0.6 });
+  var goalMark = new Mesh(new RingGeometry(0.22, 0.28, 32), glowMat(AMBER, 0.95));
+  goalMark.rotation.x = -Math.PI / 2;
+  goalMark.visible = false;
+  scene.add(goalMark);
+
+  var mode = 'block';
+  var bar = document.createElement('div');
+  bar.className = 'tools';
+  var note = document.createElement('p');
+  note.className = 'tool-note';
+  note.setAttribute('role', 'status');
+
+  function button(text, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.addEventListener('click', onClick);
+    bar.appendChild(b);
+    return b;
+  }
+  function say(text) {
+    note.textContent = text;
+    clearTimeout(say.timer);
+    say.timer = setTimeout(function () { note.textContent = ''; }, 2500);
+  }
+  function setMode(m) {
+    mode = m;
+    blockBtn.setAttribute('aria-pressed', m === 'block');
+    sendBtn.setAttribute('aria-pressed', m === 'send');
+  }
+  var blockBtn = button('add obstacle', function () { setMode('block'); });
+  var sendBtn = button('send rover', function () { setMode('send'); });
+  button('reset', function () {
+    while (added.length) removeObstacle(0);
+    mapped = {}; mapCount = 0;
+    replan();
+  });
+  setMode('block');
+  if (!reduce) { stage.appendChild(bar); stage.appendChild(note); }
+
+  function replan() {
+    if (st.state === 'drive') path = plan(st.pos, goalPos()) || [];
+  }
+
+  function removeObstacle(i) {
+    var o = added.splice(i, 1)[0];
+    BOXES.splice(BOXES.indexOf(o.box), 1);
+    scene.remove(o.mesh);
+    o.mesh.geometry.dispose();
+  }
+
+  function near(p, x, z, r) { return Math.abs(p.x - x) < r && Math.abs(p.z - z) < r; }
+
+  function toggleObstacle(x, z) {
+    for (var i = 0; i < added.length; i++) {
+      if (near(added[i].mesh.position, x, z, OB / 2 + 0.1)) {
+        removeObstacle(i);
+        mapped = {}; mapCount = 0;   // drop the stale outline
+        replan();
+        return;
+      }
+    }
+    if (near(st.pos, x, z, OB / 2 + CLEAR + 0.1)) return say('too close to the rover');
+    var taken = NODES.some(function (n) { return near(n.pos, x, z, OB / 2 + CLEAR + 0.1); });
+    if (taken || (st.custom && near(st.custom, x, z, OB / 2 + CLEAR + 0.1))) return say('too close to a goal');
+
+    var box = [x, z, OB, OB];
+    BOXES.push(box);
+    var stuck = NODES.map(function (n) { return n.pos; }).concat(st.custom || [])
+      .some(function (p) { return !plan(st.pos, p); });
+    if (stuck) { BOXES.pop(); return say('that would wall off a goal'); }
+
+    var mesh = new Mesh(new BoxGeometry(OB, 0.3, OB), obMat);
+    mesh.position.set(x, 0.15, z);
+    scene.add(mesh);
+    added.push({ box: box, mesh: mesh });
+    if (added.length > OB_MAX) removeObstacle(0);
+    replan();
+  }
+
+  function sendTo(x, z) {
+    var p = new Vector3(x, 0, z);
+    var route = blocked(x, z, CLEAR) ? null : plan(st.pos, p);
+    if (!route) return say('the rover cannot reach that spot');
+    st.custom = p;
+    st.state = 'drive';
+    path = route;
+    goalMark.position.set(x, 0.05, z);
+    goalMark.visible = true;
   }
 
   function step(dt, t) {
     if (st.state === 'drive') {
-      var target = path[0] || NODES[st.target].pos;
+      var target = path[0] || goalPos();
       tmp.set(target.x - st.pos.x, 0, target.z - st.pos.z);
       var dist = tmp.length();
       var diff = wrap(Math.atan2(tmp.x, tmp.z) - st.heading);
@@ -310,8 +411,9 @@ function init() {
       st.timer += dt;
       if (st.timer >= SAMPLE_S) {
         // Each full tour starts a fresh map
-        if (st.target === NODES.length - 1) { mapped = {}; mapCount = 0; }
-        sendRover((st.target + 1) % NODES.length);
+        if (!st.custom && st.target === NODES.length - 1) { mapped = {}; mapCount = 0; }
+        // After a visitor's detour, resume the tour where it left off
+        sendRover(st.custom ? st.target : (st.target + 1) % NODES.length);
       }
     }
 
@@ -325,7 +427,7 @@ function init() {
 
     // pads
     pads.forEach(function (p, i) {
-      var active = st.target === i;
+      var active = !st.custom && st.target === i;
       var goal = (hovered === i ? 1 : 0) + (active ? 0.6 : 0);
       p.glow += (goal - p.glow) * Math.min(1, dt * 6);
       p.ring.material.opacity = 0.45 + 0.5 * Math.min(1, p.glow);
@@ -366,13 +468,14 @@ function init() {
       el.style.opacity = tmp.z < 1 ? '1' : '0';
 
       var text = defaultSub[i];
-      if (st.target === i) {
+      var heading = !st.custom && st.target === i;
+      if (heading) {
         text = st.state === 'sample'
           ? 'sampling air · ' + Math.max(0, Math.ceil(SAMPLE_S - st.timer)) + 's'
           : 'rover en route';
       }
       if (lastText[i] !== text) { subs[i].textContent = text; lastText[i] = text; }
-      el.classList.toggle('active', st.target === i);
+      el.classList.toggle('active', heading);
     });
   }
 
@@ -417,16 +520,29 @@ function init() {
     var hit = ray.intersectObjects(hitMeshes, false)[0];
     return hit ? hit.object.userData.index : -1;
   }
+  // Where the pointer ray crosses the obstacle mid-height plane, if inside the room
+  function floorPoint(e) {
+    ray.setFromCamera(toNdc(e), camera);
+    var o = ray.ray.origin, d = ray.ray.direction;
+    if (d.y >= 0) return null;
+    var k = (0.15 - o.y) / d.y;
+    var x = o.x + d.x * k, z = o.z + d.z * k;
+    return Math.abs(x) < 5.6 && Math.abs(z) < 4.1 ? { x: x, z: z } : null;
+  }
   stage.addEventListener('pointermove', function (e) {
     var r = stage.getBoundingClientRect();
     pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
     hovered = pick(e);
-    canvas.style.cursor = hovered >= 0 ? 'pointer' : 'default';
+    canvas.style.cursor = hovered >= 0 ? 'pointer' : (!reduce && floorPoint(e) ? 'crosshair' : 'default');
   });
   stage.addEventListener('pointerleave', function () { hovered = -1; pointer.set(0, 0); });
   canvas.addEventListener('click', function (e) {
     var i = pick(e);
-    if (i >= 0) { sendRover(i); if (reduce) draw(); }
+    if (i >= 0) { sendRover(i); if (reduce) draw(); return; }
+    var p = !reduce && floorPoint(e);
+    if (!p) return;
+    if (mode === 'block') toggleObstacle(p.x, p.z);
+    else sendTo(p.x, p.z);
   });
 
   /* ---------- run loop, paused when off-screen or hidden ---------- */
@@ -449,7 +565,7 @@ function init() {
     else cancelAnimationFrame(raf);
   }
 
-  path = plan(st.pos, NODES[0].pos);
+  path = plan(st.pos, NODES[0].pos) || [];
   new ResizeObserver(resize).observe(stage);
   resize();
 
