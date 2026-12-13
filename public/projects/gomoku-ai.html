@@ -65,12 +65,12 @@
 
   <ol class="steps reveal">
     <li><span><strong>Shortcuts first.</strong> Pattern matching across rows, columns and both diagonals finds a winning move, or a line that needs blocking.</span></li>
-    <li><span><strong>Search second.</strong> The tree only considers empty cells next to existing stones, balances new moves against promising ones, and favours the centre of the board.</span></li>
+    <li><span><strong>Search second.</strong> The tree balances new moves against promising ones, and favours the centre of the board.</span></li>
   </ol>
 
-  <h2 class="section-title reveal">what i fixed</h2>
+  <h2 class="section-title reveal">an improved version</h2>
 
-  <p class="body reveal">Each simulation was scored by whose turn it was, not by who won. I fixed that, then narrowed the search to cells near existing stones, so its 250 rounds go to fewer moves. I played 100 games against the provided minimax opponent with each version.</p>
+  <p class="body reveal">My original player scores each simulation by whose turn it was, not by who won. I wrote a second version in its own file that scores the finished board and only searches cells near existing stones, so its 250 rounds go to fewer moves. I played 100 games against the provided minimax opponent with each.</p>
 
   <div class="table-wrap reveal">
     <table class="spec">
@@ -91,8 +91,11 @@
 cd Gomoku-AI/code
 pip install numpy scipy
 
-<span class="c"># minimax (x) against my player (o)</span>
-python compete.py</pre>
+<span class="c"># minimax (x) against my original player (o)</span>
+python compete.py
+
+<span class="c"># or against the improved one</span>
+python compete_improved.py</pre>
 
   <div class="back-row">
     <a href="/projects" class="link-btn secondary">← All projects</a>
