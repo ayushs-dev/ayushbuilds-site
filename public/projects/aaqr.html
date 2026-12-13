@@ -7,7 +7,7 @@
 <title>AAQR — Autonomous Air Quality Rover | Ayush Builds</title>
 <meta name="description" content="A Roomba-based robot that navigates waypoints with ROS 2 and Nav2 and streams air quality readings from a Raspberry Pi sensor node to a Flask server with a live dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -38,6 +38,31 @@
     <a href="https://github.com/ayushs-dev/aaqr-rover" class="link-btn primary" target="_blank" rel="noopener">View on GitHub</a>
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
+
+  <h2 class="section-title reveal">architecture</h2>
+
+  <figure class="arch reveal" aria-label="AAQR architecture">
+    <div class="lane">
+      <div class="node">Sensor node<small>Pi Zero · Enviro+</small></div>
+      <div class="edge">POST /send-data</div>
+      <div class="node">Flask server<small>Raspberry Pi 4</small></div>
+      <div class="edge">insert</div>
+      <div class="node">SQLite<small>timestamped readings</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">Waypoint file<small>saved poses · YAML</small></div>
+      <div class="edge">load route</div>
+      <div class="node">Navigator<small>ROS 2 · Nav2</small></div>
+      <div class="edge">after 5 s wait</div>
+      <div class="node">Position log<small>on the robot · YAML</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">Position log<small>on the robot · YAML</small></div>
+      <div class="edge off">POST /render-timestamp-data · not wired yet</div>
+      <div class="node">Flask server<small>averages per waypoint</small></div>
+    </div>
+    <figcaption>The server serves the live dashboard from SQLite. It already has an endpoint for matching readings to positions, but the published navigation code logs positions locally and does not call it yet.</figcaption>
+  </figure>
 
   <h2 class="section-title reveal">how it works</h2>
 
