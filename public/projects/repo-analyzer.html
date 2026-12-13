@@ -48,6 +48,17 @@
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
 
+  <h2 class="section-title">try it</h2>
+
+  <p class="body">A lightweight version that asks GitHub directly from your browser. The full app adds a backend and a database cache.</p>
+
+  <form class="lookup" id="lookup">
+    <input type="text" id="lookup-repo" aria-label="Repository as owner/repo" placeholder="owner/repo" value="fastapi/fastapi" autocomplete="off" spellcheck="false">
+    <button type="submit" class="link-btn primary">Analyze</button>
+  </form>
+  <p class="body" id="lookup-note" role="status"></p>
+  <div id="lookup-out"></div>
+
   <h2 class="section-title reveal">architecture</h2>
 
   <figure class="arch reveal" aria-label="Repo Analyzer architecture">
@@ -148,5 +159,6 @@ docker compose up --build
 </div>
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/repo-lookup.js" defer></script>
 </body>
 </html>

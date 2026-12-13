@@ -200,3 +200,83 @@
   resize();
   frame();
 })();
+
+/* ---------- Command palette: press / or Ctrl/Cmd+K to jump anywhere ---------- */
+(function () {
+  if (!window.HTMLDialogElement) return;
+  var PAGES = [
+    ['Home', '/'], ['All projects', '/projects/'], ['AAQR rover', '/projects/aaqr'],
+    ['Repo Analyzer', '/projects/repo-analyzer'], ['MoodSick', '/projects/moodsick'],
+    ['Gomoku AI', '/projects/gomoku-ai'], ['GitHub', 'https://github.com/ayushs-dev'],
+    ['LinkedIn', 'https://www.linkedin.com/in/ayush-saxena-18b159b2/'],
+    ['Email me', 'mailto:Ayushs.developer@gmail.com']
+  ];
+
+  var open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'palette-open';
+  open.innerHTML = '<kbd>/</kbd> menu';
+
+  var box = document.createElement('dialog');
+  box.className = 'palette';
+  box.setAttribute('aria-label', 'Jump to a page');
+  var input = document.createElement('input');
+  input.type = 'text';
+  input.placeholder = 'Jump to…';
+  input.setAttribute('aria-label', 'Filter pages');
+  var list = document.createElement('ul');
+  box.appendChild(input);
+  box.appendChild(list);
+  document.body.appendChild(open);
+  document.body.appendChild(box);
+
+  var shown = [], at = 0;
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    shown = PAGES.filter(function (p) { return p[0].toLowerCase().indexOf(q) >= 0; });
+    at = Math.min(at, Math.max(0, shown.length - 1));
+    list.textContent = '';
+    shown.forEach(function (p, i) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = p[1];
+      a.textContent = p[0];
+      if (i === at) a.className = 'on';
+      a.addEventListener('click', function () { box.close(); });
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    if (!shown.length) list.innerHTML = '<li class="none">no match</li>';
+  }
+  function show() {
+    if (box.open) return;
+    input.value = '';
+    at = 0;
+    render();
+    box.showModal();
+    input.focus();
+  }
+
+  open.addEventListener('click', show);
+  input.addEventListener('input', function () { at = 0; render(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      at = (at + (e.key === 'ArrowDown' ? 1 : shown.length - 1)) % (shown.length || 1);
+      render();
+    } else if (e.key === 'Enter' && shown[at]) {
+      e.preventDefault();
+      box.close();
+      window.location.href = shown[at][1];
+    }
+  });
+  // A click on the backdrop lands on the dialog itself
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  document.addEventListener('keydown', function (e) {
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    if (((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey)) {
+      e.preventDefault();
+      show();
+    }
+  });
+})();
