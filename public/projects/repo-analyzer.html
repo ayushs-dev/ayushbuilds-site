@@ -7,7 +7,7 @@
 <title>GitHub Repo Analyzer | Ayush Builds</title>
 <meta name="description" content="Type any public GitHub repo and get its stars, forks, language breakdown and top contributors. FastAPI, PostgreSQL, React and Docker Compose.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -38,6 +38,24 @@
     <a href="https://github.com/ayushs-dev/Github-Repo-Analyzer" class="link-btn primary" target="_blank" rel="noopener">View on GitHub</a>
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
+
+  <h2 class="section-title reveal">architecture</h2>
+
+  <figure class="arch reveal" aria-label="Repo Analyzer architecture">
+    <div class="lane">
+      <div class="node">React app<small>Vite · :5173</small></div>
+      <div class="edge">GET /repos/{owner}/{repo}</div>
+      <div class="node">FastAPI<small>backend · :8000</small></div>
+      <div class="edge">read / write cache</div>
+      <div class="node">PostgreSQL<small>kept for 1 hour</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">FastAPI<small>backend · :8000</small></div>
+      <div class="edge">only when missing or stale</div>
+      <div class="node">GitHub API<small>external</small></div>
+    </div>
+    <figcaption>Docker Compose starts the three services, and the backend waits for the database health check before starting.</figcaption>
+  </figure>
 
   <h2 class="section-title reveal">what it does</h2>
 

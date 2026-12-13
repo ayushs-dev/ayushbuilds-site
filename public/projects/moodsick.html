@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>MoodSick | Ayush Builds</title>
-<meta name="description" content="A CIS 600 (Social Media and Data Mining) group project built on the GTZAN music-genre dataset and a Spotify songs dataset, run as a Docker Compose stack.">
+<meta name="description" content="A CIS 600 team project: a web app that recommends Spotify music for your mood, run as a Docker Compose stack.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -22,7 +22,7 @@
   <h1 class="page-title"><span class="highlight">MoodSick</span></h1>
 
   <p class="lead">
-    A group project for CIS 600 (Social Media and Data Mining) that explores how mood relates to music. It builds on the GTZAN music-genre dataset and a Spotify songs dataset, and runs as a set of containers on a shared Docker network.
+    A team project for CIS 600 (Social Media and Data Mining): a web app that recommends Spotify music for the mood you are in, using your own listening preferences. It runs as a set of containers on a shared Docker network.
   </p>
 
   <div class="tags">
@@ -30,17 +30,45 @@
     <span class="tag">Jupyter</span>
     <span class="tag">Docker</span>
     <span class="tag">MongoDB</span>
+    <span class="tag">FastAPI</span>
+    <span class="tag">Nuxt</span>
     <span class="tag">Spotify API</span>
   </div>
 
   <div class="links">
-    <a href="https://github.com/ayushs-dev/MoodSick" class="link-btn primary" target="_blank" rel="noopener">View on GitHub</a>
+    <a href="https://github.com/rahulkulhalli/MoodSick" class="link-btn primary" target="_blank" rel="noopener">View on GitHub</a>
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
 
   <h2 class="section-title reveal">architecture</h2>
 
   <p class="body reveal">Docker keeps everyone on the team on the same environment, so nobody hits dependency problems. The compose file creates a network called <code class="inline">moodSickNetwork</code> that connects four services.</p>
+
+  <figure class="arch reveal" aria-label="MoodSick architecture">
+    <div class="lane">
+      <div class="node">Frontend<small>Nuxt · :3000</small></div>
+      <div class="edge">REST</div>
+      <div class="node">Middleware<small>FastAPI · :8080</small></div>
+      <div class="edge">recommendation parameters</div>
+      <div class="node">ML model<small>FastAPI · :5000</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">Middleware<small>FastAPI · :8080</small></div>
+      <div class="edge">login, audio features, playlists</div>
+      <div class="node">Spotify API<small>external</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">Middleware<small>FastAPI · :8080</small></div>
+      <div class="edge">users and songs</div>
+      <div class="node">MongoDB<small>container · :27018</small></div>
+    </div>
+    <div class="lane">
+      <div class="node">ML model<small>FastAPI · :5000</small></div>
+      <div class="edge">vectors</div>
+      <div class="node">MongoDB Atlas<small>hosted</small></div>
+    </div>
+    <figcaption>Docker Compose runs the frontend, middleware, model and database on one network.</figcaption>
+  </figure>
 
   <div class="table-wrap reveal">
     <table class="spec">
@@ -56,11 +84,17 @@
 
   <p class="body reveal">The middleware talks to the Spotify API, and the ML model reads its vectors from a hosted MongoDB Atlas database. Credentials live in per-service <code class="inline">.env</code> files, kept out of the repo.</p>
 
+  <h2 class="section-title reveal">my part</h2>
+
+  <p class="body reveal">I worked on the data side: exploring the datasets in notebooks, designing the user data models and preparing the song database. I also worked on parts of the container setup.</p>
+
   <h2 class="section-title reveal">run it</h2>
 
-  <pre class="code reveal">git clone https://github.com/ayushs-dev/MoodSick.git
+  <pre class="code reveal">git clone https://github.com/rahulkulhalli/MoodSick.git
 cd MoodSick/docker
 
+# add the Spotify and Atlas keys to
+# middleware/.env and ml/.env first
 docker-compose build
 docker-compose up</pre>
 

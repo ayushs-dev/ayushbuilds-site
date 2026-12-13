@@ -131,14 +131,9 @@
     ['SELECT language, SUM(bytes)', 'FROM repo_languages', 'WHERE fetched_at > now() - interval \'1 hour\'', 'GROUP BY language', 'ORDER BY 2 DESC;']
   ];
 
+  // One neutral ink; comments sit further back.
   function tone(t) {
-    var x = t.trim();
-    if (!x) return [34, 211, 238];
-    if (x[0] === '#' && x[1] !== '!' || x.indexOf('//') === 0) return [107, 107, 118];
-    if (x[0] === '$' || x.indexOf('#!') === 0) return [74, 222, 128];
-    if (/^(FROM|RUN|CMD|COPY|WORKDIR|EXPOSE|def|async|return|if|while|for|SELECT|FROM|WHERE|GROUP|ORDER|on:|jobs:|services:)/.test(x)) return [167, 139, 250];
-    if (/["']/.test(x)) return [74, 222, 128];
-    return [34, 211, 238];
+    return t.trim().charAt(0) === '#' ? [92, 100, 108] : [150, 162, 172];
   }
 
   function buildColumn(x) {
@@ -147,7 +142,7 @@
     for (var k = 0; k < n; k++) {
       var sn = SNIPPETS[Math.floor(Math.random() * SNIPPETS.length)];
       for (var l = 0; l < sn.length; l++) lines.push({ t: sn[l], c: tone(sn[l]) });
-      lines.push({ t: '', c: [34, 211, 238] });
+      lines.push({ t: '', c: [150, 162, 172] });
     }
     return {
       x: x,
@@ -155,7 +150,7 @@
       off: Math.random() * lines.length * LH,
       speed: 0.12 + Math.random() * 0.35,
       dir: Math.random() < 0.25 ? -1 : 1,
-      alpha: 0.045 + Math.random() * 0.05
+      alpha: 0.04 + Math.random() * 0.04
     };
   }
 
@@ -194,7 +189,7 @@
         var y = y0 + r * LH;
         var near = Math.hypot(col.x + ln.t.length * CW / 2 - mouse.x, y - mouse.y);
         var boost = near < GLOW ? 1 - near / GLOW : 0;
-        var a = col.alpha + boost * 0.55;
+        var a = col.alpha + boost * 0.3;
         ctx.fillStyle = 'rgba(' + ln.c[0] + ',' + ln.c[1] + ',' + ln.c[2] + ',' + a + ')';
         ctx.fillText(ln.t, col.x, y);
       }

@@ -7,7 +7,7 @@
 <title>Ayush Builds — DevOps, Software &amp; Robotics Projects</title>
 <meta name="description" content="Ayush Saxena's projects in DevOps, software engineering and robotics: a ROS 2 air quality rover, a FastAPI + Docker repo analyzer, and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -20,7 +20,6 @@
   <div class="terminal-badge">
     <span class="prompt">~</span>
     <span>ayushbuilds.dev</span>
-    <span class="cursor"></span>
   </div>
 
   <h1>I build it.<br><span class="highlight">Then I write it up.</span></h1>
@@ -28,11 +27,6 @@
   <p class="subtitle">
     I'm Ayush. <strong>DevOps, software engineering &amp; robotics</strong> — hands-on builds, documented as I go. See what I've shipped in Projects.
   </p>
-
-  <div class="term" aria-hidden="true">
-    <div class="term-bar"><i></i><i></i><i></i><span>ayush@build-box: ~</span></div>
-    <div class="term-body" id="term"></div>
-  </div>
 
   <div class="links">
     <a href="/projects" class="link-btn primary">
@@ -61,10 +55,18 @@
       <a class="node-label green" href="/projects/repo-analyzer"><span class="dot"></span><span class="name">Repo Analyzer</span><span class="sub">FastAPI · Docker</span></a>
       <a class="node-label purple" href="/projects/moodsick"><span class="dot"></span><span class="name">MoodSick</span><span class="sub">Python · data</span></a>
 
+      <dl class="hud" aria-hidden="true">
+        <dt>state</dt><dd id="hud-state">idle</dd>
+        <dt>pose</dt><dd id="hud-pose">-</dd>
+        <dt>to goal</dt><dd id="hud-dist">-</dd>
+        <dt>mapped</dt><dd id="hud-map">0 pts</dd>
+      </dl>
+      <span class="hud-tag" aria-hidden="true">simulation</span>
+
       <p class="stage-msg">3D isn't available in this browser. Open Projects above.</p>
     </div>
   </div>
-  <p class="stage-hint">click a pad to send the rover there</p>
+  <p class="stage-hint">select a waypoint to send the rover there</p>
 
   <h2 class="section-title reveal">tech stack</h2>
 
@@ -107,14 +109,6 @@
 </div>
 
 <div class="status">
-  <div class="status-item">
-    <div class="status-dot"></div>
-    <span>domain: registered</span>
-  </div>
-  <div class="status-item">
-    <div class="status-dot"></div>
-    <span>site: live</span>
-  </div>
   <div class="status-item">
     <span id="ttfb">ttfb: --</span>
   </div>
