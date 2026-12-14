@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>MoodSick | Ayush Builds</title>
+<title>MoodSick | Ayush Saxena</title>
 <meta name="description" content="A CIS 600 team project: a web app that recommends Spotify music for your mood, run as a Docker Compose stack.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MoodSick | Ayush Builds">
+<meta property="og:title" content="MoodSick | Ayush Saxena">
 <meta property="og:description" content="A CIS 600 team project: a web app that recommends Spotify music for your mood, run as a Docker Compose stack.">
 <meta property="og:url" content="https://ayushbuilds.dev/projects/moodsick">
 <meta property="og:image" content="https://ayushbuilds.dev/og.png">
@@ -104,14 +104,25 @@ cd MoodSick/docker
 
 # add the Spotify and Atlas keys to
 # middleware/.env and ml/.env first
-docker-compose build
-docker-compose up</pre>
+docker compose build
+docker compose up</pre>
 
   <h2 class="section-title reveal">data exploration</h2>
 
   <p class="body reveal">Before building the services, the team explored the data in Jupyter notebooks: an initial exploration of the datasets, a look at mood and genre dynamics on Spotify, and an autoencoder experiment.</p>
 
   <p class="body reveal"><strong>Datasets:</strong> GTZAN (music genres) and a Spotify songs dataset, both from Kaggle.</p>
+
+  <h2 class="section-title reveal">trade-offs and production hardening</h2>
+
+  <p class="body reveal">The setup favours easy local development. Before running it for real users, I would change these:</p>
+
+  <ol class="steps reveal">
+    <li><span><strong>Database access.</strong> MongoDB runs without authentication and its port is published to the host. In production it would need credentials and no public port.</span></li>
+    <li><span><strong>Fixed addresses.</strong> Services call each other by hard-coded IPs. Compose service names would survive a change of network.</span></li>
+    <li><span><strong>Startup order.</strong> There are no health checks, so a service can start before the database is ready.</span></li>
+    <li><span><strong>Reproducible images.</strong> The database uses a release-candidate image and the middleware mounts its source from the host. I would pin a stable release and ship the code inside the image.</span></li>
+  </ol>
 
   <div class="back-row">
     <a href="/projects" class="link-btn secondary">← All projects</a>

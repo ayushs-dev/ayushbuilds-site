@@ -1044,3 +1044,10 @@ a.project:focus-visible, .crumb:focus-visible, .link-btn:focus-visible {
   .topnav { justify-content: flex-start; padding-left: 8px; gap: 0; font-size: 0.68rem; }
   .topnav a { padding: 6px 7px; }
 }
+
+/* Project cards: whole card opens the write-up, GitHub link stays separately clickable */
+.project > h3 { position: static; }
+.project h3 a { color: inherit; text-decoration: none; }
+.project h3 a::after { content: ''; position: absolute; inset: 0; }
+.project .card-links { display: flex; gap: 1.5rem; margin: 0; position: static; }
+.card-links a { position: relative; z-index: 1; }
