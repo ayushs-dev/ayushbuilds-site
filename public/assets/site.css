@@ -380,8 +380,6 @@ h1 .highlight { color: var(--text-muted); }
   z-index: 2;
 }
 
-.status-item[hidden] { display: none; }
-
 .status-item {
   display: flex;
   align-items: center;

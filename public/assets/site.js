@@ -100,26 +100,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Status bar: real TTFB and session timer ---------- */
-  function readout(id, text) {
-    var el = document.getElementById(id);
-    el.textContent = text;
-    el.parentNode.hidden = false;
-  }
-  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  // Privacy settings can zero these timings, so only show a positive measurement
-  var ttfb = nav ? Math.round(nav.responseStart - nav.requestStart) : 0;
-  if (ttfb > 0 && document.getElementById('ttfb')) {
-    readout('ttfb', 'ttfb: ' + ttfb + 'ms');
-  }
-  var t0 = Date.now();
-  var up = document.getElementById('uptime');
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  if (up) setInterval(function () {
-    var s = Math.floor((Date.now() - t0) / 1000);
-    readout('uptime', 'session: ' + pad(Math.floor(s / 60)) + ':' + pad(s % 60));
-  }, 1000);
-
   /* ---------- Background: scrolling code, lit up near the cursor ---------- */
   var canvas = document.getElementById('net');
   var ctx = canvas.getContext('2d');
@@ -212,7 +192,7 @@
 (function () {
   if (!window.HTMLDialogElement) return;
   var PAGES = [
-    ['Home', '/'], ['All projects', '/projects/'], ['AAQR rover', '/projects/aaqr'],
+    ['Home', '/'], ['Experience', '/experience'], ['All projects', '/projects/'], ['AAQR rover', '/projects/aaqr'],
     ['Repo Analyzer', '/projects/repo-analyzer'], ['MoodSick', '/projects/moodsick'],
     ['Gomoku AI', '/projects/gomoku-ai'], ['GitHub', 'https://github.com/ayushs-dev'],
     ['LinkedIn', 'https://www.linkedin.com/in/ayush-saxena-18b159b2/'],
