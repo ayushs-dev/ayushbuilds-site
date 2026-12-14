@@ -995,3 +995,11 @@ a.project:focus-visible, .crumb:focus-visible, .link-btn:focus-visible {
 @media (max-width: 600px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- Experience and education ---------- */
+.roles { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.25rem; }
+.role { border-left: 2px solid var(--border); padding-left: 1rem; }
+.role h3 { font-size: 1rem; font-weight: 600; }
+.role h3 span { color: var(--text-muted); font-weight: 300; }
+.role .when { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); margin: 2px 0 4px; }
+.role p { color: var(--text-muted); font-weight: 300; line-height: 1.7; }
