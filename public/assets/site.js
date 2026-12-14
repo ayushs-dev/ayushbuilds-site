@@ -267,3 +267,20 @@
     }
   });
 })();
+
+/* ---------- Top navigation, shared by every page ---------- */
+(function () {
+  var here = window.location.pathname.replace(/\.html$/, '');
+  var nav = document.createElement('nav');
+  nav.className = 'topnav';
+  nav.setAttribute('aria-label', 'Main');
+  [['Home', '/'], ['Experience', '/experience'], ['Projects', '/projects/'], ['Contact', '/#contact']].forEach(function (l) {
+    var a = document.createElement('a');
+    a.href = l[1];
+    a.textContent = l[0];
+    var current = l[1] === '/' ? here === '/' || here === '/index' : l[1].charAt(1) !== '#' && here.indexOf(l[1].replace(/\/$/, '')) === 0;
+    if (current) a.setAttribute('aria-current', 'page');
+    nav.appendChild(a);
+  });
+  document.body.insertBefore(nav, document.body.firstChild);
+})();
