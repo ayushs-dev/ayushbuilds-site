@@ -120,6 +120,17 @@ python compete.py
 <span class="c"># or against the improved one</span>
 python compete_improved.py</pre>
 
+  <h2 class="section-title reveal">trade-offs and production hardening</h2>
+
+  <p class="body reveal">The player was built for a course. To make it stronger and easier to change, I would do these:</p>
+
+  <ol class="steps reveal">
+    <li><span><strong>Search budget.</strong> It always runs 250 rounds. A time limit would use faster machines better.</span></li>
+    <li><span><strong>Speed.</strong> Random games are played one move at a time in Python. Vectorizing them would allow many more rounds.</span></li>
+    <li><span><strong>Assumed side.</strong> The pattern checks assume the player moves second. They should work from either side.</span></li>
+    <li><span><strong>Tests.</strong> The pattern checks have no unit tests, which is where mistakes are easiest to miss.</span></li>
+  </ol>
+
   <div class="back-row">
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
