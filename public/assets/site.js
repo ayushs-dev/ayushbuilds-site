@@ -194,7 +194,7 @@
   var PAGES = [
     ['Home', '/'], ['Experience', '/experience'], ['All projects', '/projects/'], ['AAQR rover', '/projects/aaqr'],
     ['Repo Analyzer', '/projects/repo-analyzer'], ['MoodSick', '/projects/moodsick'],
-    ['Gomoku AI', '/projects/gomoku-ai'], ['GitHub', 'https://github.com/ayushs-dev'],
+    ['Gomoku AI', '/projects/gomoku-ai'], ['Request resume', 'mailto:Ayushs.developer@gmail.com?subject=Resume%20request'], ['GitHub', 'https://github.com/ayushs-dev'],
     ['LinkedIn', 'https://www.linkedin.com/in/ayush-saxena-18b159b2/'],
     ['Email me', 'mailto:Ayushs.developer@gmail.com']
   ];
@@ -282,5 +282,11 @@
     if (current) a.setAttribute('aria-current', 'page');
     nav.appendChild(a);
   });
+  var cv = document.createElement('a');
+  // No PDF on the site yet, so this asks for one by email
+  cv.href = 'mailto:Ayushs.developer@gmail.com?subject=Resume%20request';
+  cv.className = 'resume';
+  cv.textContent = 'Resume';
+  nav.appendChild(cv);
   document.body.insertBefore(nav, document.body.firstChild);
 })();
