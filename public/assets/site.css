@@ -380,8 +380,6 @@ h1 .highlight { color: var(--text-muted); }
   z-index: 2;
 }
 
-.status-item[hidden] { display: none; }
-
 .status-item {
   display: flex;
   align-items: center;
@@ -1003,3 +1001,4 @@ a.project:focus-visible, .crumb:focus-visible, .link-btn:focus-visible {
 .role h3 span { color: var(--text-muted); font-weight: 300; }
 .role .when { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); margin: 2px 0 4px; }
 .role p { color: var(--text-muted); font-weight: 300; line-height: 1.7; }
+.role .courses { margin-top: 8px; }
