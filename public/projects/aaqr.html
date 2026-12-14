@@ -141,6 +141,17 @@
   position:    {x: 2.10, y: 1.80, z: 0.0}
   orientation: {x: 0.0, y: 0.0, z: 0.0, w: 1.0}</pre>
 
+  <h2 class="section-title reveal">trade-offs and production hardening</h2>
+
+  <p class="body reveal">It was built to work on a lab network. Before running it unattended, I would change these:</p>
+
+  <ol class="steps reveal">
+    <li><span><strong>Open endpoints.</strong> The server accepts readings from anyone on the network and runs with Flask debug mode on. I would add authentication and serve it with a production server.</span></li>
+    <li><span><strong>Hard-coded settings.</strong> The sensor node has the server address in its source. It belongs in configuration.</span></li>
+    <li><span><strong>State in memory.</strong> Per-waypoint averages are lost when the server restarts. They should be stored in the database, with time kept in UTC instead of a fixed offset.</span></li>
+    <li><span><strong>Packaging and telemetry.</strong> I would containerize the three parts so each device runs a known version, and export health metrics so a silent sensor gets noticed.</span></li>
+  </ol>
+
   <div class="back-row">
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>

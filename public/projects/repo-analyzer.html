@@ -149,6 +149,17 @@ docker compose up --build
     <li><span>Debugging real errors in a real stack. There were many.</span></li>
   </ol>
 
+  <h2 class="section-title reveal">trade-offs and production hardening</h2>
+
+  <p class="body reveal">The app is small on purpose. Before real traffic, I would change these:</p>
+
+  <ol class="steps reveal">
+    <li><span><strong>Rate limits.</strong> When GitHub refuses a request, the user just gets an error. Backing off and serving the older cached result would be kinder.</span></li>
+    <li><span><strong>Cache keys.</strong> The same repo typed with different capitals is cached twice, and old rows are never removed.</span></li>
+    <li><span><strong>Abuse.</strong> The endpoint has no limit of its own, so one visitor could use up the GitHub token allowance.</span></li>
+    <li><span><strong>Observability.</strong> There is a health check but no metrics. A /metrics endpoint with cache hit rate and GitHub errors would show how it behaves.</span></li>
+  </ol>
+
   <div class="back-row">
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
