@@ -101,16 +101,23 @@
   onScroll();
 
   /* ---------- Status bar: real TTFB and session timer ---------- */
+  function readout(id, text) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.parentNode.hidden = false;
+  }
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-  if (nav && nav.responseStart && document.getElementById('ttfb')) {
-    document.getElementById('ttfb').textContent = 'ttfb: ' + Math.round(nav.responseStart - nav.requestStart) + 'ms';
+  // Privacy settings can zero these timings, so only show a positive measurement
+  var ttfb = nav ? Math.round(nav.responseStart - nav.requestStart) : 0;
+  if (ttfb > 0 && document.getElementById('ttfb')) {
+    readout('ttfb', 'ttfb: ' + ttfb + 'ms');
   }
   var t0 = Date.now();
   var up = document.getElementById('uptime');
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   if (up) setInterval(function () {
     var s = Math.floor((Date.now() - t0) / 1000);
-    up.textContent = 'session: ' + pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+    readout('uptime', 'session: ' + pad(Math.floor(s / 60)) + ':' + pad(s % 60));
   }, 1000);
 
   /* ---------- Background: scrolling code, lit up near the cursor ---------- */
