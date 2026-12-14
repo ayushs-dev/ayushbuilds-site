@@ -1097,3 +1097,25 @@ body::after {
 .role { border-left-color: var(--accent); }
 .section-title { color: var(--accent); }
 h1 .highlight { color: var(--accent); }
+
+/* ---------- Hero: status pill, secondary links, sticky resume ---------- */
+.now {
+  display: inline-flex;
+  padding: 6px 12px;
+  margin: 0 0 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+}
+.container > .subtitle { clear: both; }
+h1 + .now { align-items: center; }
+.also { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+.also a { color: var(--text-muted); text-decoration: none; }
+.also a:hover { color: var(--accent); }
+.topnav a.resume { margin-left: 8px; border: 1px solid var(--accent); color: var(--accent); }
+
+@media (max-width: 600px) {
+  /* The crumb on each page already leads home */
+  .topnav a[href="/"] { display: none; }
+  .topnav a.resume { margin-left: 2px; }
+}
