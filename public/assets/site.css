@@ -1002,3 +1002,45 @@ a.project:focus-visible, .crumb:focus-visible, .link-btn:focus-visible {
 .role .when { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); margin: 2px 0 4px; }
 .role p { color: var(--text-muted); font-weight: 300; line-height: 1.7; }
 .role .courses { margin-top: 8px; }
+
+/* ---------- Top navigation ---------- */
+.topnav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  height: 48px;
+  align-items: center;
+  background: rgba(11, 13, 15, 0.92);
+  border-bottom: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+}
+.topnav a { padding: 6px 10px; border-radius: 3px; color: var(--text-muted); text-decoration: none; }
+.topnav a:hover { color: var(--text); }
+.topnav a[aria-current="page"] { color: var(--accent); background: var(--accent-glow); }
+.topnav a:focus-visible { outline: 2px solid var(--accent); }
+.topnav ~ .container, .topnav ~ main { margin-top: 48px; }
+#contact { scroll-margin-top: 60px; }
+
+/* What I am doing now */
+.now {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: -0.5rem 0 1.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.now .status-dot { flex: none; }
+
+@media (max-width: 600px) {
+  .topnav { justify-content: flex-start; padding-left: 8px; gap: 0; font-size: 0.68rem; }
+  .topnav a { padding: 6px 7px; }
+}
