@@ -1119,3 +1119,6 @@ h1 + .now { align-items: center; }
   .topnav a[href="/"] { display: none; }
   .topnav a.resume { margin-left: 2px; }
 }
+.role ul { padding-left: 1.1rem; }
+.role ul li { color: var(--text-muted); font-weight: 300; line-height: 1.7; margin-bottom: 0.25rem; }
+.role ul li::marker { color: var(--accent-dim); }
