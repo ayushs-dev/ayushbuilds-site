@@ -4,7 +4,7 @@
   var input = document.getElementById('lookup-repo');
   var note = document.getElementById('lookup-note');
   var out = document.getElementById('lookup-out');
-  var COLORS = ['#e0a458', '#7fb08a', '#8fa6c4', '#c98a8a', '#868f98'];
+  var COLORS = ['#d9825b', '#7fb08a', '#8fa6c4', '#c98a8a', '#868f98'];
 
   function api(path) {
     return fetch('https://api.github.com/repos/' + path).then(function (r) {
