@@ -1,15 +1,15 @@
 :root {
-  --bg: #0e0b0a;
+  --bg: #0c0a08;
   --surface: #1d1715;
   --surface-2: #2a201b;
   --border: #3d302a;
-  --text: #dfe3e6;
-  --text-muted: #868f98;
-  --accent: #e0a458;
-  --accent-dim: #8a6a3f;
-  --accent-glow: rgba(224, 164, 88, 0.16);
+  --text: #f6f1e9;
+  --text-muted: #a99e8f;
+  --accent: #d9825b;
+  --accent-dim: #8f5a40;
+  --accent-glow: rgba(217, 130, 91, 0.16);
   --green: #7fb08a;
-  --orange: #e0a458;
+  --orange: #d9825b;
   --purple: #8fa6c4;
 }
 
@@ -1082,8 +1082,8 @@ body::after {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(900px 520px at 50% -80px, rgba(224, 120, 56, 0.28), transparent 70%),
-    radial-gradient(700px 500px at 100% 100%, rgba(224, 164, 88, 0.12), transparent 70%);
+    radial-gradient(900px 520px at 50% -80px, rgba(217, 130, 91, 0.28), transparent 70%),
+    radial-gradient(700px 500px at 100% 100%, rgba(217, 130, 91, 0.12), transparent 70%);
 }
 .card, .project, .steps li, .node {
   border-top: 2px solid var(--accent-dim);
@@ -1091,7 +1091,7 @@ body::after {
 }
 .card:hover, .project:hover {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 18px 48px rgba(224, 120, 56, 0.25);
+  box-shadow: 0 0 0 1px var(--accent), 0 18px 48px rgba(217, 130, 91, 0.25);
   transform: translateY(-4px);
 }
 .role { border-left-color: var(--accent); }
@@ -1122,3 +1122,26 @@ h1 + .now { align-items: center; }
 .role ul { padding-left: 1.1rem; }
 .role ul li { color: var(--text-muted); font-weight: 300; line-height: 1.7; margin-bottom: 0.25rem; }
 .role ul li::marker { color: var(--accent-dim); }
+
+/* field timeline */
+.field { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.field li { border-top: 2px solid var(--accent); padding-top: 0.75rem; }
+.field li:last-child { border-top-color: var(--text); }
+.field .when { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent); }
+.field h3 { font-size: 1rem; font-weight: 600; margin: 4px 0; }
+.field p { color: var(--text-muted); font-weight: 300; font-size: 0.85rem; line-height: 1.6; }
+@media (max-width: 720px) { .field { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Plain dark page: no code background, no grid, no glow ---------- */
+body::before, body::after, #net { display: none; }
+
+/* Text brightens and picks up an amber edge when hovered */
+p, li, .role, .field li, .card, .project p {
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.container p:hover, .page p:hover, .role:hover p, .role:hover li, .field li:hover p, .subtitle:hover { color: var(--text); }
+.role:hover, .field li:hover { border-color: var(--accent); }
+.role:hover h3, .field li:hover h3 { color: var(--accent); }
+.role, .field li { transition: border-color .2s ease; }
+.role li { transition: color .2s ease; }
+.role li:hover { color: var(--text); }
