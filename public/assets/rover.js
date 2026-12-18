@@ -15,7 +15,7 @@ var stage = document.getElementById('stage');
 var canvas = document.getElementById('rover-canvas');
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-var AMBER = 0xd9825b, SAGE = 0x7fb08a, STEEL = 0x8fa6c4, ROSE = 0xc98a8a, WALL = 0x3a434c;
+var AMBER = (function () { var v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); return /^#[0-9a-f]{6}$/i.test(v) ? parseInt(v.slice(1), 16) : 0xd9825b; })(), SAGE = 0x7fb08a, STEEL = 0x8fa6c4, ROSE = 0xc98a8a, WALL = 0x3a434c;
 var SAMPLE_S = 5;
 var NODES = [
   { color: AMBER, pos: new Vector3(-3.4, 0, -1.2) },

@@ -203,3 +203,41 @@
   nav.appendChild(cv);
   document.body.insertBefore(nav, document.body.firstChild);
 })();
+
+/* ---------- TEMPORARY colour switcher (remove before publishing) ---------- */
+(function () {
+  var OPTS = [
+    ['terracotta', '#d9825b', '217,130,91', '#8f5a40'],
+    ['ice blue', '#5ec8f2', '94,200,242', '#2f6f88'],
+    ['violet', '#a78bfa', '167,139,250', '#5b4a9a'],
+    ['mint', '#6ee7a8', '110,231,168', '#2f7a57'],
+    ['silver', '#e8ecef', '232,236,239', '#6b7075']
+  ];
+  function apply(o) {
+    var s = document.documentElement.style;
+    s.setProperty('--accent', o[1]); s.setProperty('--accent-rgb', o[2]); s.setProperty('--accent-dim', o[3]);
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('accent'); } catch (e) {}
+  OPTS.forEach(function (o) { if (o[0] === saved) apply(o); });
+  var box = document.createElement('div');
+  box.className = 'swatches';
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'Accent colour');
+  OPTS.forEach(function (o) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.title = o[0];
+    b.setAttribute('aria-label', o[0]);
+    b.style.background = o[1];
+    b.addEventListener('click', function () {
+      apply(o);
+      try { localStorage.setItem('accent', o[0]); } catch (e) {}
+    });
+    box.appendChild(b);
+  });
+  var note = document.createElement('span');
+  note.textContent = 'reload to recolour the rover';
+  box.appendChild(note);
+  document.body.appendChild(box);
+})();
