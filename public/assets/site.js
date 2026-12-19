@@ -232,17 +232,17 @@
   var wrap = document.createElement('div');
   wrap.className = 'ambient';
   wrap.setAttribute('aria-hidden', 'true');
-  var N = window.innerWidth < 700 ? 18 : 36;
+  var N = window.innerWidth < 700 ? 8 : 16;
   function place(d) {
     d.style.left = (Math.random() * 100).toFixed(1) + '%';
     d.style.top = (Math.random() * 100).toFixed(1) + '%';
-    d.style.animationDuration = (3 + Math.random() * 5).toFixed(1) + 's';
+    d.style.animationDuration = (7 + Math.random() * 6).toFixed(1) + 's';
   }
   for (var i = 0; i < N; i++) {
     var d = document.createElement('span');
-    d.className = 'twinkle' + (Math.random() < 0.25 ? ' warm' : '');
+    d.className = 'twinkle' + (Math.random() < 0.15 ? ' warm' : '');
     place(d);
-    d.style.animationDelay = (-Math.random() * 8).toFixed(1) + 's';
+    d.style.animationDelay = (-Math.random() * 13).toFixed(1) + 's';
     d.addEventListener('animationiteration', function (e) { place(e.target); });
     wrap.appendChild(d);
   }
