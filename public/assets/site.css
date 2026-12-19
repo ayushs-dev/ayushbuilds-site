@@ -1200,3 +1200,7 @@ p, li, .role, .field li, .card, .project p {
 .crumb:hover { border: 0; }
 
 .project p.specs-label, .specs-label { font-size: 0.65rem; line-height: 1.4; color: var(--text-muted); }
+
+/* Tech arsenal: words turn white when hovered */
+.card:hover :is(h3, p, li, .tag), .tag:hover { color: #fff; }
+.card :is(h3, p, li, .tag) { transition: color .15s ease; }
