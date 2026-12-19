@@ -1151,8 +1151,52 @@ p, li, .role, .field li, .card, .project p {
 :is(p, li, dd, td, .when, .sub, h3 span, .tagline):hover { color: #fff; }
 :is(p, li, dd, td, .when, .sub, h3 span, .tagline) { transition: color .15s ease; }
 
-/* TEMPORARY colour switcher */
-.swatches { position: fixed; left: 12px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
-.swatches button { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--bg); cursor: pointer; padding: 0; }
-.swatches button:hover { outline: 2px solid #fff; }
-.swatches span { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-muted); }
+/* ---------- Sharp pass: flat cards, uniform page headers, status and specs ---------- */
+.card, .project, .steps li, .node, .arch {
+  box-shadow: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.card:hover, .project:hover, .steps li:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.project::before { display: none; }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 0.9rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-muted); margin: 0 0 1.5rem;
+}
+.eyebrow::before { content: ''; width: 44px; height: 1px; background: var(--accent); flex: none; }
+
+.page-title { color: var(--text); font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -0.02em; line-height: 1.1; }
+.page-title .highlight { color: var(--accent); }
+.lead { font-size: 1.2rem; line-height: 1.7; color: var(--text-muted); max-width: 40rem; }
+.page p.body, .role li, .project p { font-size: 1.02rem; line-height: 1.75; }
+.container.page { max-width: 760px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 4px 9px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted);
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.done { color: var(--green); }
+.badge.wip { color: var(--accent); }
+
+.specs-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--text-muted); margin: 1.1rem 0 0.4rem;
+}
+.specs { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.1rem; }
+.specs li { position: relative; padding-left: 1.4rem; font-size: 0.92rem; line-height: 1.6; color: var(--text-muted); }
+.specs li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+.crumb { border: 0; background: none; padding: 0; }
+.crumb:hover { border: 0; }
+
+.project p.specs-label, .specs-label { font-size: 0.65rem; line-height: 1.4; color: var(--text-muted); }
