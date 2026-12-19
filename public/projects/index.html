@@ -25,17 +25,20 @@
 <div class="progress" id="progress"></div>
 
 <main class="container page">
-  <a class="crumb" href="/"><span class="prompt">~</span><span>/projects</span></a>
+  <p class="eyebrow">Technical portfolio</p>
 
-  <h1 class="page-title"><span class="highlight">Projects</span></h1>
+  <h1 class="page-title">Selected <span class="highlight">Projects</span></h1>
 
   <p class="lead">
-    Hands-on builds, documented as I go. Pick one to see how it works.
+    Hands-on builds in robotics, data and infrastructure, each with a write-up of how it works and where it breaks.
   </p>
 
   <div class="project reveal">
+    <span class="badge done">Completed</span>
     <h3><a href="/projects/aaqr">AAQR — Autonomous Air Quality Rover</a></h3>
-    <p>A Roomba-based robot that navigates waypoints with ROS 2 and Nav2, pauses at each stop, and streams air quality readings from a Raspberry Pi sensor node to a Flask server with a live dashboard. Built in 2023–24 across two repos, now consolidated into one documented project.</p>
+    <p>A Roomba-based robot that navigates waypoints with ROS 2 and Nav2 and reports air quality as it goes.</p>
+    <p class="specs-label">Specifications</p>
+    <ul class="specs"><li>Roomba base driven through waypoints by ROS 2 and Nav2, pausing at each stop to sample the air</li><li>Raspberry Pi sensor node streams readings to a Flask server with a live dashboard</li><li>Built in 2023–24 across two repos, now consolidated and documented</li></ul>
     <div class="tags">
       <span class="tag">ROS 2</span>
       <span class="tag">Nav2</span>
@@ -48,8 +51,11 @@
   </div>
 
   <div class="project reveal">
+    <span class="badge wip">In progress</span>
     <h3><a href="/projects/repo-analyzer">GitHub Repo Analyzer</a></h3>
-    <p>Type any public repo as owner/repo and get its stars, forks, language breakdown and top contributors. A FastAPI backend caches GitHub results in PostgreSQL for an hour, a React frontend renders them, and a single docker compose command runs the whole stack.</p>
+    <p>Type any public repo as owner/repo and get its stars, forks, language breakdown and top contributors.</p>
+    <p class="specs-label">Specifications</p>
+    <ul class="specs"><li>Results cached in PostgreSQL for an hour to stay inside the GitHub API rate limit</li><li>One docker compose command runs the whole stack</li><li>Production deployment written as code (Terraform, Caddy, CI/CD), not yet hosted</li></ul>
     <div class="tags">
       <span class="tag">FastAPI</span>
       <span class="tag">PostgreSQL</span>
@@ -62,8 +68,11 @@
   </div>
 
   <div class="project reveal">
+    <span class="badge done">Completed</span>
     <h3><a href="/projects/moodsick">MoodSick</a></h3>
     <p>A team project for CIS 600 (Social Media and Data Mining): a web app that recommends Spotify music for your mood, run as a Docker Compose stack.</p>
+    <p class="specs-label">Specifications</p>
+    <ul class="specs"><li>Recommends Spotify music for a chosen mood</li><li>Python, FastAPI and MongoDB run as a Docker Compose stack</li><li>Team project for CIS 600, upstream repo owned by a teammate</li></ul>
     <div class="tags">
       <span class="tag">Python</span>
       <span class="tag">FastAPI</span>
@@ -74,8 +83,11 @@
   </div>
 
   <div class="project reveal">
+    <span class="badge done">Completed</span>
     <h3><a href="/projects/gomoku-ai">Gomoku AI</a></h3>
     <p>A computer player for five-in-a-row that checks for wins and blocks, then searches ahead with Monte Carlo tree search.</p>
+    <p class="specs-label">Specifications</p>
+    <ul class="specs"><li>Checks for wins and blocks first, then searches ahead with Monte Carlo tree search</li><li>Improved player measured over 100 games: 44 wins, 33 draws, 23 losses (original: 42/29/29)</li><li>Playable in the browser, with the Python running in the page</li></ul>
     <div class="tags">
       <span class="tag">Python</span>
       <span class="tag">NumPy</span>
