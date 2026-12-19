@@ -203,3 +203,25 @@
   nav.appendChild(cv);
   document.body.insertBefore(nav, document.body.firstChild);
 })();
+
+/* ---------- Ambient light: a faint glow that eases toward the pointer ---------- */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  var root = document.documentElement;
+  var tx = window.innerWidth / 2, ty = window.innerHeight * 0.3, x = tx, y = ty, running = false;
+  function step() {
+    x += (tx - x) * 0.08;
+    y += (ty - y) * 0.08;
+    root.style.setProperty('--px', x.toFixed(1) + 'px');
+    root.style.setProperty('--py', y.toFixed(1) + 'px');
+    if (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) requestAnimationFrame(step);
+    else running = false;
+  }
+  window.addEventListener('pointermove', function (e) {
+    tx = e.clientX; ty = e.clientY;
+    document.body.classList.add('has-pointer');
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { document.body.classList.remove('has-pointer'); });
+})();
