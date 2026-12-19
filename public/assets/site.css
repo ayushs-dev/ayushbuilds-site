@@ -1212,7 +1212,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(420px circle at var(--px, 50%) var(--py, 30%), rgba(var(--accent-rgb), 0.07), transparent 70%);
+  background-image: radial-gradient(520px circle at var(--px, 50%) var(--py, 30%), rgba(var(--accent-rgb), 0.12), transparent 70%);
   opacity: 0;
   transition: opacity 1.2s ease;
 }
@@ -1220,12 +1220,12 @@ body::before {
 
 @media (prefers-reduced-motion: no-preference) {
   body::after {
-    left: -12%;
-    right: -12%;
-    animation: drift 38s ease-in-out infinite alternate;
+    left: -20%;
+    right: -20%;
+    animation: drift 30s ease-in-out infinite alternate;
   }
   @keyframes drift {
-    from { transform: translateX(-5%); opacity: 0.85; }
-    to   { transform: translateX(5%);  opacity: 1; }
+    from { transform: translateX(-9%); opacity: 0.7; }
+    to   { transform: translateX(9%);  opacity: 1; }
   }
 }
