@@ -1230,17 +1230,8 @@ body::before {
   }
 }
 
-/* Large soft lights drifting across the whole background */
+/* Twinkling points of light */
 .ambient { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
-.orb { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
-.orb.o1 { width: 620px; height: 620px; left: -10%; top: 5%;  background: rgba(var(--accent-rgb), 0.16); }
-.orb.o2 { width: 520px; height: 520px; right: -8%; top: 45%; background: rgba(var(--accent-rgb), 0.12); }
-.orb.o3 { width: 460px; height: 460px; left: 35%;  bottom: -12%; background: rgba(143, 166, 196, 0.09); }
-@media (prefers-reduced-motion: no-preference) {
-  .orb.o1 { animation: orb1 26s ease-in-out infinite alternate; }
-  .orb.o2 { animation: orb2 34s ease-in-out infinite alternate; }
-  .orb.o3 { animation: orb3 30s ease-in-out infinite alternate; }
-  @keyframes orb1 { from { transform: translate(0, 0); } to { transform: translate(40vw, 30vh); } }
-  @keyframes orb2 { from { transform: translate(0, 0); } to { transform: translate(-45vw, -25vh); } }
-  @keyframes orb3 { from { transform: translate(0, 0); } to { transform: translate(-30vw, -35vh); } }
-}
+.twinkle { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.5); animation: twinkle 5s ease-in-out infinite; }
+.twinkle.warm { background: var(--accent); box-shadow: 0 0 7px 1px rgba(var(--accent-rgb), 0.6); }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.6); } 50% { opacity: 0.75; transform: scale(1.3); } }
