@@ -225,3 +225,16 @@
   }, { passive: true });
   document.addEventListener('pointerleave', function () { document.body.classList.remove('has-pointer'); });
 })();
+
+/* ---------- Ambient lights: three large soft glows drifting behind the page ---------- */
+(function () {
+  var wrap = document.createElement('div');
+  wrap.className = 'ambient';
+  wrap.setAttribute('aria-hidden', 'true');
+  for (var i = 1; i <= 3; i++) {
+    var o = document.createElement('span');
+    o.className = 'orb o' + i;
+    wrap.appendChild(o);
+  }
+  document.body.insertBefore(wrap, document.body.firstChild);
+})();
