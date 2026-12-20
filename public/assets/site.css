@@ -1204,3 +1204,11 @@ p, li, .role, .field li, .card, .project p {
 /* Tech arsenal: words turn white when hovered */
 .card:hover :is(h3, p, li, .tag), .tag:hover { color: #fff; }
 .card :is(h3, p, li, .tag) { transition: color .15s ease; }
+
+/* meta page */
+.specs-grid { display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 1.5rem; margin-bottom: 0.75rem; font-size: 0.95rem; }
+.specs-grid dt { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); align-self: center; }
+.specs-grid dd { color: var(--text); word-break: break-word; }
+.note { color: var(--text-muted); font-size: 0.85rem; min-height: 1.2em; }
+
+.embers { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }

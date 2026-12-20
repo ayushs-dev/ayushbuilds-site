@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>How this site runs | Ayush Saxena</title>
+<meta name="description" content="How ayushbuilds.dev is built, checked, deployed and secured.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How this site runs | Ayush Saxena">
+<meta property="og:description" content="How ayushbuilds.dev is built, checked, deployed and secured.">
+<meta property="og:url" content="https://ayushbuilds.dev/meta">
+<meta property="og:image" content="https://ayushbuilds.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ayush Saxena: DevOps, software engineering and robotics">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<main class="container page">
+  <a class="crumb" href="/"><span>← Home</span></a>
+  <p class="eyebrow">Meta</p>
+  <h1 class="page-title">How this site <span class="highlight">runs</span></h1>
+  <p class="lead">No framework and no build step: static files, checked on every change and deployed from <code class="inline">main</code>.</p>
+
+  <h2 class="section-title reveal">live status</h2>
+  <dl class="specs-grid reveal">
+    <dt>latest commit</dt><dd id="m-sha">loading…</dd>
+    <dt>message</dt><dd id="m-msg">loading…</dd>
+    <dt>committed</dt><dd id="m-date">loading…</dd>
+    <dt>checks</dt><dd><img src="https://github.com/ayushs-dev/ayushbuilds-site/actions/workflows/lint.yml/badge.svg?branch=main" alt="Lint workflow status" height="20"></dd>
+  </dl>
+  <p class="note" id="m-note"></p>
+
+  <h2 class="section-title reveal">the pipeline</h2>
+  <ol class="roles reveal">
+    <li class="role"><h3>Change</h3><p>Every change is a branch and a pull request. Nothing is pushed straight to <code class="inline">main</code>.</p></li>
+    <li class="role"><h3>Check</h3><p>GitHub Actions validates every HTML page with html-validate on each pull request and on <code class="inline">main</code>.</p></li>
+    <li class="role"><h3>Preview</h3><p>Cloudflare builds each branch to its own preview URL, so I look at a change before it ships.</p></li>
+    <li class="role"><h3>Deploy</h3><p>Merging to <code class="inline">main</code> publishes the <code class="inline">public/</code> folder to Cloudflare Workers static assets.</p></li>
+  </ol>
+
+  <h2 class="section-title reveal">security posture</h2>
+  <p class="body">Responses carry <code class="inline">X-Content-Type-Options</code>, <code class="inline">Referrer-Policy</code>, <code class="inline">Permissions-Policy</code> and HSTS. A Content-Security-Policy is deployed in report-only mode while I check the 3D scene and the in-browser Python for violations; I will enforce it once the console is clean.</p>
+
+  <h2 class="section-title reveal">known limits</h2>
+  <ul class="specs reveal">
+    <li>The commit shown above is the latest on <code class="inline">main</code>, read from the GitHub API in your browser. It can briefly differ from what is deployed while a build is running.</li>
+    <li>Pages are static, so there is no server-side logging or uptime monitoring yet.</li>
+  </ul>
+
+  <div class="back-row">
+    <a href="/" class="link-btn secondary">← Home</a>
+  </div>
+</main>
+
+<div class="status">
+  <div class="status-item"><span>© 2026 ayushbuilds.dev</span></div>
+</div>
+
+<script src="/assets/site.js" defer></script>
+<script src="/assets/meta.js" defer></script>
+</body>
+</html>

@@ -107,7 +107,7 @@
   var PAGES = [
     ['Home', '/'], ['Experience', '/experience'], ['All projects', '/projects/'], ['AAQR rover', '/projects/aaqr'],
     ['Repo Analyzer', '/projects/repo-analyzer'], ['MoodSick', '/projects/moodsick'],
-    ['Gomoku AI', '/projects/gomoku-ai'], ['Request resume', 'mailto:Ayushs.developer@gmail.com?subject=Resume%20request'], ['GitHub', 'https://github.com/ayushs-dev'],
+    ['Gomoku AI', '/projects/gomoku-ai'], ['How this site runs', '/meta'], ['Request resume', 'mailto:Ayushs.developer@gmail.com?subject=Resume%20request'], ['GitHub', 'https://github.com/ayushs-dev'],
     ['LinkedIn', 'https://www.linkedin.com/in/ayush-saxena-18b159b2/'],
     ['Email me', 'mailto:Ayushs.developer@gmail.com']
   ];
@@ -202,4 +202,51 @@
   cv.textContent = 'Resume';
   nav.appendChild(cv);
   document.body.insertBefore(nav, document.body.firstChild);
+})();
+
+/* ---------- Faint embers: a few large soft glows rising slowly from the bottom ---------- */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.createElement('canvas');
+  cv.className = 'embers';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(cv, document.body.firstChild);
+  var ctx = cv.getContext('2d'), W, H, ps = [], MAX = window.innerWidth < 700 ? 5 : 9;
+  function rgb() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+    return v ? v.replace(/\s/g, '') : '217,130,91';
+  }
+  function size() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  function spawn(first) {
+    ps.push({
+      x: Math.random() * W,
+      y: first ? Math.random() * H : H + 120,
+      r: 110 + Math.random() * 130,
+      vy: 0.12 + Math.random() * 0.18,
+      vx: (Math.random() - 0.5) * 0.12,
+      a: 0.035 + Math.random() * 0.03,
+      t: 0,
+      life: 900 + Math.random() * 700
+    });
+  }
+  size();
+  window.addEventListener('resize', size);
+  for (var i = 0; i < MAX; i++) spawn(true);
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    var c = rgb();
+    for (var i = ps.length - 1; i >= 0; i--) {
+      var p = ps[i];
+      p.t++; p.y -= p.vy; p.x += p.vx + Math.sin(p.t / 140) * 0.1;
+      var k = p.t / p.life, fade = Math.sin(Math.min(k, 1) * Math.PI);
+      if (k >= 1 || p.y < -p.r) { ps.splice(i, 1); spawn(false); continue; }
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+      g.addColorStop(0, 'rgba(' + c + ',' + (p.a * fade).toFixed(4) + ')');
+      g.addColorStop(1, 'rgba(' + c + ',0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
 })();
