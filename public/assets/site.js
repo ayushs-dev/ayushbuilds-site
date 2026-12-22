@@ -257,8 +257,8 @@
 (function () {
   if (!window.HTMLDialogElement) return; // plain mailto links keep working
   var TO = 'Ayushs.developer@gmail.com';
-  // Set to a form service URL (for example a Formspree endpoint) to send requests straight from the page.
-  var FORM_ENDPOINT = '';
+  // Formspree emails each request; leave empty to fall back to the visitor's mail service.
+  var FORM_ENDPOINT = 'https://formspree.io/f/mkjbqlnp';
   var enc = encodeURIComponent;
 
   function dialog(label, html) {
@@ -311,7 +311,7 @@
       '<label>Email<input name="email" type="email" required autocomplete="email"></label>' +
       '<label>What is it for?<textarea name="purpose" rows="3" required></textarea></label>' +
       '<input name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">' +
-      '<p class="fine">Used only to reply to your request.</p>' +
+      '<p class="fine">Sent through Formspree and used only to reply to your request.</p>' +
       '<button type="submit" class="link-btn primary">' + (FORM_ENDPOINT ? 'Send request' : 'Continue to email') + '</button>' +
       '<p class="fine" role="status"></p>' +
       '</form>');
