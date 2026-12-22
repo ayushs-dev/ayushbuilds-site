@@ -109,7 +109,7 @@
     ['Repo Analyzer', '/projects/repo-analyzer'], ['MoodSick', '/projects/moodsick'],
     ['Gomoku AI', '/projects/gomoku-ai'], ['How this site runs', '/meta'], ['Request resume', 'mailto:Ayushs.developer@gmail.com?subject=Resume%20request'], ['GitHub', 'https://github.com/ayushs-dev'],
     ['LinkedIn', 'https://www.linkedin.com/in/ayush-saxena-18b159b2/'],
-    ['Email me', 'mailto:Ayushs.developer@gmail.com']
+    ['Book a chat', 'https://calendly.com/ayushsaxenalp/30min'], ['Email me', 'mailto:Ayushs.developer@gmail.com']
   ];
 
   var open = document.createElement('button');
@@ -167,7 +167,9 @@
     } else if (e.key === 'Enter' && shown[at]) {
       e.preventDefault();
       box.close();
-      window.location.href = shown[at][1];
+      var pick = shown[at][1];
+      if (pick.indexOf('mailto:') === 0) { var l = document.createElement('a'); l.href = pick; document.body.appendChild(l); l.click(); l.remove(); }
+      else window.location.href = pick;
     }
   });
   // A click on the backdrop lands on the dialog itself
@@ -249,4 +251,93 @@
     requestAnimationFrame(frame);
   }
   frame();
+})();
+
+/* ---------- Contact: pick a mail service; resume requests get a short form ---------- */
+(function () {
+  if (!window.HTMLDialogElement) return; // plain mailto links keep working
+  var TO = 'Ayushs.developer@gmail.com';
+  // Formspree emails each request; leave empty to fall back to the visitor's mail service.
+  var FORM_ENDPOINT = 'https://formspree.io/f/mkjbqlnp';
+  var enc = encodeURIComponent;
+
+  function dialog(label, html) {
+    var d = document.createElement('dialog');
+    d.className = 'contact-box';
+    d.setAttribute('aria-label', label);
+    d.innerHTML = '<button type="button" class="x" aria-label="Close">×</button>' + html;
+    d.querySelector('.x').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () { d.remove(); });
+    document.body.appendChild(d);
+    d.showModal();
+    return d;
+  }
+
+  function choose(subject, body) {
+    var q = 'su=' + enc(subject) + (body ? '&body=' + enc(body) : '');
+    var opts = [
+      ['Gmail', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(TO) + '&' + q, true],
+      ['Outlook', 'https://outlook.live.com/mail/0/deeplink/compose?to=' + enc(TO) + '&subject=' + enc(subject) + (body ? '&body=' + enc(body) : ''), true],
+      ['Apple Mail or default app', 'mailto:' + TO + '?subject=' + enc(subject) + (body ? '&body=' + enc(body) : ''), false]
+    ];
+    var d = dialog('Choose how to email', '<h2>Open with</h2><div class="opts"></div>');
+    var wrap = d.querySelector('.opts');
+    opts.forEach(function (o) {
+      var a = document.createElement('a');
+      a.className = 'link-btn secondary';
+      a.textContent = o[0];
+      a.href = o[1];
+      a.dataset.direct = '1';
+      if (o[2]) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.addEventListener('click', function () { setTimeout(function () { d.close(); }, 0); });
+      wrap.appendChild(a);
+    });
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'link-btn secondary';
+    copy.textContent = 'Copy address';
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(TO).then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = TO; });
+    });
+    wrap.appendChild(copy);
+  }
+
+  function resume() {
+    var d = dialog('Request my resume',
+      '<h2>Request my resume</h2>' +
+      '<form>' +
+      '<label>Name<input name="name" required autocomplete="name"></label>' +
+      '<label>Email<input name="email" type="email" required autocomplete="email"></label>' +
+      '<label>What is it for?<textarea name="purpose" rows="3" required></textarea></label>' +
+      '<input name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">' +
+      '<p class="fine">Sent through Formspree and used only to reply to your request.</p>' +
+      '<button type="submit" class="link-btn primary">' + (FORM_ENDPOINT ? 'Send request' : 'Continue to email') + '</button>' +
+      '<p class="fine" role="status"></p>' +
+      '</form>');
+    var form = d.querySelector('form'), note = form.querySelector('[role="status"]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      var subject = 'Resume request from ' + f.get('name');
+      var body = 'Name: ' + f.get('name') + '\nEmail: ' + f.get('email') + '\nPurpose: ' + f.get('purpose');
+      if (!FORM_ENDPOINT) { d.close(); choose(subject, body); return; }
+      f.append('_subject', subject);
+      note.textContent = 'Sending…';
+      fetch(FORM_ENDPOINT, { method: 'POST', body: f, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          form.innerHTML = '<p>Thanks. Your request is sent and I will reply by email.</p>';
+        })
+        .catch(function () { note.textContent = 'That did not send. Please email ' + TO + ' instead.'; });
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || a.dataset.direct) return;
+    e.preventDefault();
+    if (/Resume/.test(a.getAttribute('href'))) resume();
+    else choose('Hello from ayushbuilds.dev');
+  });
 })();

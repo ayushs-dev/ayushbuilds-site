@@ -1212,3 +1212,16 @@ p, li, .role, .field li, .card, .project p {
 .note { color: var(--text-muted); font-size: 0.85rem; min-height: 1.2em; }
 
 .embers { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+/* contact dialogs */
+.contact-box { margin: auto; width: min(380px, calc(100vw - 32px)); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+.contact-box::backdrop { background: rgba(0, 0, 0, 0.7); }
+.contact-box h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+.contact-box .x { position: absolute; top: 8px; right: 12px; background: none; border: 0; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
+.contact-box .opts, .contact-box form { display: flex; flex-direction: column; gap: 0.75rem; }
+.contact-box .link-btn { justify-content: center; cursor: pointer; font: inherit; font-weight: 600; }
+.contact-box label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--text-muted); }
+.contact-box input, .contact-box textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font: inherit; font-size: 0.95rem; }
+.contact-box input:focus, .contact-box textarea:focus { border-color: var(--accent); outline: none; }
+.contact-box .hp { position: absolute; left: -9999px; }
+.contact-box .fine { font-size: 0.75rem; color: var(--text-muted); }
