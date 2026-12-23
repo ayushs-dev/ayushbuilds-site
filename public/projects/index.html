@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Projects | Ayush Saxena</title>
-<meta name="description" content="Ayush Saxena's projects: a ROS 2 air quality rover, a FastAPI + Docker repo analyzer, and a music and mood data-mining project.">
+<meta name="description" content="Ayush Saxena's projects: a ROS 2 air quality rover, a FastAPI + Docker repo analyzer, a log anomaly detector, and a music and mood data-mining project.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects | Ayush Saxena">
-<meta property="og:description" content="Ayush Saxena's projects: a ROS 2 air quality rover, a FastAPI + Docker repo analyzer, and a music and mood data-mining project.">
+<meta property="og:description" content="Ayush Saxena's projects: a ROS 2 air quality rover, a FastAPI + Docker repo analyzer, a log anomaly detector, and a music and mood data-mining project.">
 <meta property="og:url" content="https://ayushbuilds.dev/projects/">
 <meta property="og:image" content="https://ayushbuilds.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,6 +32,23 @@
   <p class="lead">
     Hands-on builds in robotics, data and infrastructure, each with a write-up of how it works and where it breaks.
   </p>
+
+  <div class="project reveal">
+    <span class="badge wip">In progress</span>
+    <h3><a href="/projects/log-anomaly-detector">NetSentinel — Log Anomaly Detector</a></h3>
+    <p>Learns what a Raspberry Pi's logs normally look like and flags unusual activity, without a rule for each failure.</p>
+    <p class="specs-label">Specifications</p>
+    <ul class="specs"><li>Drain3 groups raw <code>journalctl</code> lines into event templates</li><li>Isolation Forest plus a check for never-seen lines scores each 5-minute window</li><li>FastAPI service on a Raspberry Pi 5 with live-status and log-scoring endpoints</li></ul>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">FastAPI</span>
+      <span class="tag">Drain3</span>
+      <span class="tag">scikit-learn</span>
+      <span class="tag">Raspberry Pi</span>
+      <span class="tag">Linux</span>
+    </div>
+    <p class="card-links"><span class="project-link" aria-hidden="true">Read the write-up →</span> <a class="project-link" href="https://github.com/ayushs-dev/log-anomaly-detector" target="_blank" rel="noopener" aria-label="NetSentinel on GitHub">GitHub ↗</a></p>
+  </div>
 
   <div class="project reveal">
     <span class="badge done">Completed</span>
