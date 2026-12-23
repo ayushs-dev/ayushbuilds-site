@@ -15,13 +15,14 @@ var stage = document.getElementById('stage');
 var canvas = document.getElementById('rover-canvas');
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-var AMBER = 0xd9825b, SAGE = 0x7fb08a, STEEL = 0x8fa6c4, ROSE = 0xc98a8a, WALL = 0x3a434c;
+var AMBER = 0xd9825b, SAGE = 0x7fb08a, STEEL = 0x8fa6c4, ROSE = 0xc98a8a, SAND = 0xc9b37a, WALL = 0x3a434c;
 var SAMPLE_S = 5;
 var NODES = [
   { color: AMBER, pos: new Vector3(-3.4, 0, -1.2) },
   { color: SAGE, pos: new Vector3(3.2, 0, -2.0) },
   { color: STEEL, pos: new Vector3(0.3, 0, 2.9) },
-  { color: ROSE, pos: new Vector3(-3.9, 0, 2.9) }
+  { color: ROSE, pos: new Vector3(-3.9, 0, 2.9) },
+  { color: SAND, pos: new Vector3(4.5, 0, 1.2) }
 ];
 
 // Room walls and obstacles on the floor plane: centre x, centre z, width, depth
