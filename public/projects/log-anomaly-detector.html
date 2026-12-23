@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>NetSentinel — Log Anomaly Detector | Ayush Saxena</title>
+<meta name="description" content="Learns what a Raspberry Pi's logs normally look like with Drain3 and Isolation Forest, and flags unusual 5-minute windows through a FastAPI service.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NetSentinel — Log Anomaly Detector | Ayush Saxena">
+<meta property="og:description" content="Learns what a Raspberry Pi's logs normally look like with Drain3 and Isolation Forest, and flags unusual 5-minute windows through a FastAPI service.">
+<meta property="og:url" content="https://ayushbuilds.dev/projects/log-anomaly-detector">
+<meta property="og:image" content="https://ayushbuilds.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ayush Saxena: DevOps, software engineering and robotics">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<main class="container page">
+  <a class="crumb" href="/projects"><span>← Projects</span></a>
+
+  <h1 class="page-title">NetSentinel — <span class="highlight">Log Anomaly Detector</span></h1>
+
+  <p class="lead">
+    A small service that learns what a Raspberry Pi 5's logs normally look like and flags unusual 5-minute windows, without a hand-written alert rule for each failure. In progress: it works on test data and has not yet been evaluated on a labeled dataset.
+  </p>
+
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">FastAPI</span>
+    <span class="tag">Drain3</span>
+    <span class="tag">scikit-learn</span>
+    <span class="tag">Raspberry Pi</span>
+    <span class="tag">Linux</span>
+  </div>
+
+  <div class="links">
+    <a href="https://github.com/ayushs-dev/log-anomaly-detector" class="link-btn primary" target="_blank" rel="noopener">View on GitHub</a>
+    <a href="/projects" class="link-btn secondary">← All projects</a>
+  </div>
+
+  <h2 class="section-title reveal">how it works</h2>
+
+  <ol class="steps reveal">
+    <li><span><strong>Ingest.</strong> Read the system journal with <code>journalctl</code> and group messages into 5-minute windows.</span></li>
+    <li><span><strong>Parse.</strong> Mask IP addresses, MAC addresses, usernames after "user" and numbers, then let Drain3 group lines into event templates.</span></li>
+    <li><span><strong>Summarize.</strong> Turn each window into 14 numbers: line count, unseen lines, unseen ratio, unique templates and counts of the 10 most common templates.</span></li>
+    <li><span><strong>Score.</strong> Isolation Forest scores the window, minus a penalty for the share of never-seen lines.</span></li>
+    <li><span><strong>Flag.</strong> A window is an anomaly if the score is below zero, or if it has more unseen lines than normal windows did. The second check catches a short burst inside a busy window.</span></li>
+  </ol>
+
+  <h2 class="section-title reveal">service api</h2>
+
+  <div class="table-wrap reveal">
+    <table class="spec">
+      <thead><tr><th scope="col">Endpoint</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>GET /live-status</td><td>Scores the last 5 minutes of the Pi's journal, without returning log text</td></tr>
+        <tr><td>POST /analyze</td><td>Scores a batch of up to 500 log lines sent by the caller</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title reveal">where it breaks and what's next</h2>
+
+  <ol class="steps reveal">
+    <li><span><strong>No benchmark yet.</strong> Tests use made-up logs, so precision and recall are unmeasured. A labeled set such as Loghub BGL is next.</span></li>
+    <li><span><strong>Static baseline.</strong> It is trained once on a small snapshot. System updates can cause false alarms until a scheduled retrain is added.</span></li>
+    <li><span><strong>Small attacks can slip through.</strong> A few unseen lines, at or under the learned limit, may not be flagged.</span></li>
+    <li><span><strong>Not public.</strong> There is no authentication or rate limiting. Both come before Docker and a Cloudflare Tunnel.</span></li>
+  </ol>
+
+  <div class="back-row">
+    <a href="/projects" class="link-btn secondary">← All projects</a>
+  </div>
+</main>
+
+<div class="status">
+  <div class="status-item"><span>© 2026 ayushbuilds.dev</span></div>
+</div>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

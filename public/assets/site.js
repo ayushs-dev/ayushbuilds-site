@@ -105,7 +105,7 @@
 (function () {
   if (!window.HTMLDialogElement) return;
   var PAGES = [
-    ['Home', '/'], ['Experience', '/experience'], ['All projects', '/projects/'], ['AAQR rover', '/projects/aaqr'],
+    ['Home', '/'], ['Experience', '/experience'], ['All projects', '/projects/'], ['AAQR rover', '/projects/aaqr'], ['NetSentinel', '/projects/log-anomaly-detector'],
     ['Repo Analyzer', '/projects/repo-analyzer'], ['MoodSick', '/projects/moodsick'],
     ['Gomoku AI', '/projects/gomoku-ai'], ['How this site runs', '/meta'], ['Request resume', 'mailto:Ayushs.developer@gmail.com?subject=Resume%20request'], ['GitHub', 'https://github.com/ayushs-dev'],
     ['LinkedIn', 'https://www.linkedin.com/in/ayush-saxena-18b159b2/'],
