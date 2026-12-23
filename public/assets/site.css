@@ -738,6 +738,7 @@ a.project:focus-visible, .crumb:focus-visible, .link-btn:focus-visible {
 .node-label.green { --c: var(--green); }
 .node-label.purple { --c: var(--purple); }
 .node-label.rose { --c: #c98a8a; }
+.node-label.sand { --c: #c9b37a; }
 
 .node-label .dot {
   grid-row: 1 / 3;
