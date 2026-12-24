@@ -1261,3 +1261,14 @@ p, li, .role, .field li, .card, .project p {
   70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ring) 0%, transparent); }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The badge dot is small, so the whole badge glows along with it. */
+.badge.wip::before { width: 8px; height: 8px; }
+.badge.wip {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 35%, transparent);
+  animation: glow 2.4s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 2px color-mix(in srgb, var(--accent) 15%, transparent); }
+  50% { box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); }
+}
