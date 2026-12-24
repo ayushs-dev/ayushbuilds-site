@@ -47,6 +47,28 @@
     <a href="/projects" class="link-btn secondary">← All projects</a>
   </div>
 
+  <h2 class="section-title reveal">live demo</h2>
+
+  <div class="ns-live">
+    <p class="ns-badge" id="ns-badge" data-state="checking" role="status">Checking the Pi…</p>
+    <button type="button" class="ns-btn" id="ns-refresh">Refresh</button>
+  </div>
+
+  <form class="ns-play" id="ns-play">
+    <p class="body">Send log lines to the model on the Pi, one per line. Do not paste anything private.</p>
+    <div class="ns-row">
+      <button type="button" class="ns-btn" data-sample="novel">Unfamiliar errors</button>
+      <button type="button" class="ns-btn" data-sample="ssh">Failed SSH logins</button>
+    </div>
+    <label for="ns-input">Log lines</label>
+    <textarea id="ns-input" rows="7" spellcheck="false"></textarea>
+    <div class="ns-row"><button type="submit" class="ns-btn ns-primary">Analyze</button></div>
+    <p class="ns-result" id="ns-result" role="status"></p>
+    <ul class="ns-lines" id="ns-lines"></ul>
+    <p class="ns-note">The model judges against what it saw in training. If failed logins were in those logs, they pass as normal.</p>
+  </form>
+  <noscript><p class="body">The live demo needs JavaScript.</p></noscript>
+
   <h2 class="section-title reveal">how it works</h2>
 
   <ol class="steps reveal">
@@ -75,7 +97,7 @@
     <li><span><strong>No benchmark yet.</strong> Tests use made-up logs, so precision and recall are unmeasured. A labeled set such as Loghub BGL is next.</span></li>
     <li><span><strong>Static baseline.</strong> It is trained once on a small snapshot. System updates can cause false alarms until a scheduled retrain is added.</span></li>
     <li><span><strong>Small attacks can slip through.</strong> A few unseen lines, at or under the learned limit, may not be flagged.</span></li>
-    <li><span><strong>Not public.</strong> There is no authentication or rate limiting. Both come before Docker and a Cloudflare Tunnel.</span></li>
+    <li><span><strong>Open demo.</strong> The API is reached through a Cloudflare Tunnel and has no authentication. It returns no journal text from the Pi.</span></li>
   </ol>
 
   <div class="back-row">
@@ -88,5 +110,6 @@
 </div>
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/netsentinel.js" defer></script>
 </body>
 </html>
