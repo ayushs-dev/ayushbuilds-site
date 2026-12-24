@@ -1247,3 +1247,17 @@ p, li, .role, .field li, .card, .project p {
 .ns-lines li { padding: 6px 0; border-top: 1px solid var(--border); color: var(--text-muted); }
 .ns-lines li.unseen { color: var(--accent); }
 .ns-note { color: var(--text-muted); }
+
+/* ---------- In-progress marker: a ring grows out of the dot ---------- */
+/* The resting ring is what shows when motion is reduced. */
+.node-label.wip .dot { --ring: var(--c); }
+.badge.wip::before { --ring: currentColor; }
+.node-label.wip .dot, .badge.wip::before {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
+  animation: ring 2.4s ease-out infinite;
+}
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ring) 70%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ring) 0%, transparent); }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
