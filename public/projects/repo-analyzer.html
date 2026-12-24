@@ -148,6 +148,20 @@ docker compose up --build
     <li><span>Debugging real errors in a real stack. There were many.</span></li>
   </ol>
 
+  <h2 class="section-title reveal">deployment as code</h2>
+
+  <p class="body reveal">The production setup is written and checked in CI, but no server is running yet.</p>
+
+  <ol class="steps reveal">
+    <li><span><strong>Server.</strong> Terraform defines an Oracle Cloud Always Free ARM VM with its network and firewall (ports 22, 80 and 443), so it can be rebuilt from the repo instead of by clicking through a console.</span></li>
+    <li><span><strong>Front door.</strong> Caddy serves the built React app, proxies <code class="inline">/api</code> to FastAPI and handles HTTPS certificates itself once given a domain. That keeps it to one short config file.</span></li>
+    <li><span><strong>Stack.</strong> Docker Compose runs Caddy, FastAPI and PostgreSQL, with health checks so each service waits for the one it depends on.</span></li>
+    <li><span><strong>Pipeline.</strong> GitHub Actions starts the production stack, smoke-tests it and validates the Terraform. The SSH deploy step stays off until the server exists.</span></li>
+    <li><span><strong>Still missing.</strong> Database backups, remote Terraform state and a tighter rule for SSH.</span></li>
+  </ol>
+
+  <p class="body reveal"><a href="https://github.com/ayushs-dev/Github-Repo-Analyzer/tree/main/infra" target="_blank" rel="noopener">Terraform</a> · <a href="https://github.com/ayushs-dev/Github-Repo-Analyzer/blob/main/deploy/Caddyfile" target="_blank" rel="noopener">Caddyfile</a> · <a href="https://github.com/ayushs-dev/Github-Repo-Analyzer/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener">CI/CD workflow</a></p>
+
   <h2 class="section-title reveal">trade-offs and production hardening</h2>
 
   <p class="body reveal">The app is small on purpose. Before real traffic, I would change these:</p>
